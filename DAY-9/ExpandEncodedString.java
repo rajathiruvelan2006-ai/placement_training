@@ -13,14 +13,16 @@ public class ExpandEncodedString {
             int index = 0;
 
             while (index < encoded.length()) {
-                if (!Character.isDigit(encoded.charAt(index))) {
+                char current = encoded.charAt(index);
+                if (current < '0' || current > '9') {
                     index++;
                     continue;
                 }
 
                 String segment = encoded.substring(segmentStart, index);
                 int repeatCount = 0;
-                while (index < encoded.length() && Character.isDigit(encoded.charAt(index))) {
+                while (index < encoded.length()
+                        && encoded.charAt(index) >= '0' && encoded.charAt(index) <= '9') {
                     repeatCount = repeatCount * 10 + (encoded.charAt(index) - '0');
                     index++;
                 }
